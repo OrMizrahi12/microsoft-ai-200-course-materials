@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam AI-200: Developing AI Cloud Solutions on Azure — Practice exam 2</title>
+<style>
+:root {
+  --bg: #070b09;
+  --bg-elev: #0d1511;
+  --panel: #101a15;
+  --panel-2: #14221b;
+  --ink: #e8f5ee;
+  --muted: #8ea99a;
+  --line: #1f3629;
+  --accent: #00e676;
+  --accent-dim: rgba(0, 230, 118, 0.12);
+  --accent-ink: #04130a;
+  --good: #00e676;
+  --good-bg: rgba(0, 230, 118, 0.11);
+  --bad: #ff6b6b;
+  --bad-bg: rgba(255, 107, 107, 0.12);
+  --warn: #f6c453;
+  --warn-bg: rgba(246, 196, 83, 0.12);
+  --radius: 12px;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-theme="light"] {
+  --bg: #f3f7f4;
+  --bg-elev: #e8f0eb;
+  --panel: #ffffff;
+  --panel-2: #f7faf8;
+  --ink: #102018;
+  --muted: #4b6356;
+  --line: #cde0d5;
+  --accent: #0a8748;
+  --accent-dim: rgba(10, 135, 72, 0.10);
+  --accent-ink: #ffffff;
+  --good: #0a7b42;
+  --good-bg: #e7f6ee;
+  --bad: #c02828;
+  --bad-bg: #fdecec;
+  --warn: #9e6b00;
+  --warn-bg: #fef5dc;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(0, 230, 118, 0.08), transparent 42%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 230, 118, 0.02) 100%);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  min-height: 100vh;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 72px; }
+header.top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.brand .dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 26px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 20px; margin: 24px 0 10px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.small { font-size: 14px; }
+.kicker {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--panel-2);
+  border-radius: 999px; padding: 4px 11px; font-size: 13px; color: var(--muted);
+  font-family: var(--mono);
+}
+button { font: inherit; cursor: pointer; }
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+  border-radius: 8px; padding: 10px 16px; font-weight: 600; min-height: 42px;
+  transition: border-color .15s, background .15s, transform .05s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+.btn.primary:hover:not(:disabled) { filter: brightness(1.06); }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
+.btn.flag-on { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.btn:disabled { opacity: .42; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-visible, .navq:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+.modes { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 20px 0; }
+@media (max-width: 680px) { .modes { grid-template-columns: 1fr; } .panel { padding: 18px; } }
+.mode-card {
+  border: 2px solid var(--line); background: var(--panel-2); border-radius: var(--radius);
+  padding: 18px; cursor: pointer; text-align: left; color: var(--ink);
+  transition: border-color .15s, background .15s;
+}
+.mode-card.active { border-color: var(--accent); background: var(--accent-dim); }
+.mode-card h3 { margin: 0 0 6px; font-size: 17px; }
+.mode-card p { margin: 0; font-size: 14px; color: var(--muted); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin: 18px 0;
+}
+.stat-box {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+}
+.stat-box .num { font-family: var(--mono); font-size: 26px; font-weight: 800; color: var(--accent); }
+.stat-box .lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.clock {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2);
+}
+.clock .digits { font-size: 19px; font-weight: 700; color: var(--accent); }
+.clock.low { border-color: var(--bad); background: var(--bad-bg); }
+.clock.low .digits { color: var(--bad); }
+.bar { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 12px 0 20px; }
+.bar > i { display: block; height: 100%; background: var(--accent); transition: width .25s linear; }
+.bar.low > i { background: var(--bad); }
+.scenario {
+  font-size: 16.5px; line-height: 1.6; margin: 14px 0 10px;
+  padding: 14px 16px; border-left: 3px solid var(--accent);
+  background: var(--panel-2); border-radius: 0 8px 8px 0;
+}
+.question { font-size: 20px; font-weight: 700; line-height: 1.38; margin: 12px 0 14px; }
+.opts { display: grid; gap: 10px; margin: 12px 0 20px; }
+.opt {
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+  text-align: left; width: 100%; border: 2px solid var(--line); border-radius: 10px;
+  background: var(--panel-2); color: var(--ink); padding: 13px 15px;
+  transition: border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .letter {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
+  display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 14px;
+  background: var(--bg-elev);
+}
+.opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+.opt.selected .letter { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.right .letter { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #ffffff; }
+.opt .why {
+  grid-column: 2; margin-top: 8px; padding-top: 8px;
+  border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--ink);
+}
+.opt .tag {
+  display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px;
+}
+.opt.right .tag { color: var(--good); }
+.opt.wrong .tag { color: var(--bad); }
+.opt .tag.neutral { color: var(--muted); }
+.opt:disabled { cursor: default; opacity: 1; }
+.verdict {
+  border-radius: 8px; padding: 11px 14px; margin: 0 0 14px;
+  font-weight: 600; border: 1px solid transparent;
+}
+.verdict.good { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.verdict.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.verdict.info { background: var(--panel-2); border-color: var(--line); color: var(--ink); }
+.nav-wrap { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin-top: 10px; }
+.navq {
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+  border-radius: 6px; min-height: 38px; font-family: var(--mono); font-size: 13px;
+  font-weight: 600; position: relative;
+}
+.navq.done { border-color: var(--accent); background: var(--accent-dim); }
+.navq.rev-good { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.navq.rev-bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.navq.flag::after {
+  content: ""; position: absolute; top: 3px; right: 3px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--warn);
+}
+.navq.here { outline: 2px solid var(--accent); outline-offset: 1px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.score-hero {
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+  padding: 18px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line);
+  margin: 14px 0 20px;
+}
+.score-hero .big { font-family: var(--mono); font-size: 44px; font-weight: 800; line-height: 1; }
+.score-hero .pass { color: var(--good); }
+.score-hero .fail { color: var(--bad); }
+.meter { height: 8px; background: var(--bg-elev); border-radius: 4px; overflow: hidden; min-width: 110px; }
+.meter > span { display: block; height: 100%; background: var(--accent); }
+.review-card {
+  border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px;
+  padding: 18px; margin-bottom: 14px;
+}
+.kbd {
+  font-family: var(--mono); font-size: 12px; padding: 2px 6px;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--bg-elev); color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span><span>SUPERPOSITION // EXAM AI-200 SIMULATOR</span></div>
+    <div class="row">
+      <button id="themeBtn" class="btn small" type="button">Light theme</button>
+    </div>
+  </header>
+  <main id="app" class="panel" aria-live="polite"></main>
+</div>
+
+<script id="exam-data" type="application/json">{"exam": "Exam AI-200: Developing AI Cloud Solutions on Azure", "title": "Practice exam 2", "seconds_per_question": 60, "exam_minutes": 100, "domains": {"D1": "Domain 1: Develop containerized solutions on Azure (20-25%)", "D2": "Domain 2: Develop AI solutions by using Azure data management services (25-30%)", "D3": "Domain 3: Connect to and consume Azure services (20-25%)", "D4": "Domain 4: Secure, monitor, and troubleshoot Azure solutions (20-25%)"}, "objectives": {"D1.1.1": "Build, store, version, and manage container images by using Azure Container Registry", "D1.1.2": "Build and run images by using Azure Container Registry Tasks", "D1.1.3": "Deploy containers to Azure App Service, including configuring App Service to supply environment variables and secrets", "D1.2.1": "Deploy applications to Azure Container Apps, including environment configuration and revision management", "D1.2.2": "Implement event-driven scaling by using Kubernetes Event-driven Autoscaling (KEDA) in Container Apps", "D1.2.3": "Deploy and manage applications to Azure Kubernetes Service (AKS) by using manifest files", "D1.2.4": "Monitor and troubleshoot solutions on AKS and Container Apps by inspecting logs, events, and end-to-end connectivity", "D2.1.1": "Connect to Azure Cosmos DB for NoSQL by using the SDK and run queries", "D2.1.2": "Optimize query performance and Request Units (RUs) consumption by using indexing policies and consistency levels", "D2.1.3": "Store and retrieve embeddings and execute vector similarity search for semantic retrieval", "D2.1.4": "Implement a change feed processor to detect and handle new or updated items", "D2.2.1": "Connect and query Azure Database for PostgreSQL by using SDKs", "D2.2.2": "Model schemas and implement indexing strategies, including designing tables and choosing appropriate data types", "D2.2.3": "Implement indexing strategies, including optimizing query latency and reducing pgvector compute overhead", "D2.2.4": "Configure compute, memory, and storage resources to support vector workloads", "D2.2.5": "Run vector similarity search, including storing embeddings, semantic retrieval, and implementing retrieval-augmented generation (RAG) patterns by using metadata filter", "D2.2.6": "Implement connection optimization to improve throughput and minimize latency", "D2.3.1": "Implement Azure Managed Redis data operations, including caching, expiration, and invalidation", "D2.3.2": "Implement vector indexing to enable similarity search", "D3.1.1": "Queue and process back-end operations by using Azure Service Bus, including dead-letter queue handling, messages, topics, and subscriptions", "D3.1.2": "Implement event-driven workflows by using Azure Event Grid, including filters, custom events, and retries", "D3.2.1": "Build serverless APIs, including implementing triggers and bindings", "D3.2.2": "Configure and deploy function apps", "D4.1.1": "Secure secrets by using Azure Key Vault, including rotation and retrieval", "D4.1.2": "Store and retrieve app configuration information by using Azure App Configuration", "D4.2.1": "Trace distributed systems by using OpenTelemetry SDKs", "D4.2.2": "Write KQL queries to analyze logs and metrics"}, "questions": [{"id": "briarwood-acr-premium-georep", "objective": "D1.1.1", "scenario": "Briarwood Logistics runs inference clusters in Europe and North America that must pull container images locally over private endpoints from one Azure Container Registry.", "question": "Which Azure Container Registry tier supports both geo-replication and private network links?", "options": ["Basic tier with anonymous pull enabled", "Standard tier with one registry webhook per region", "Premium tier with geo-replication and Private Link", "Basic tier paired with an Azure Storage account"], "answer": 3, "explanations": ["Basic tier lacks both geo-replication and Private Link, so it cannot meet either requirement while anonymous pull exposes private images.", "Standard tier increases storage and throughput over Basic, yet it leaves out geo-replication and Private Link, so multi-region private pulls still fail.", "Premium tier provides multi-region geo-replication and Private Link, which means both clusters pull images locally over private endpoints.", "Basic tier cannot replicate images across regions, and raw storage accounts do not serve container pulls because they lack a registry interface."]}, {"id": "cobalt-cosmos-hot-partition", "objective": "D2.1.1", "scenario": "Cobalt Photonics partitions its Azure Cosmos DB for NoSQL inspection container by a boolean isActive property. Peak writes trigger HTTP 429 throttling even though total container throughput sits mostly idle.", "question": "Why is throttling occurring, and how should Cobalt fix the partition design?", "options": ["The boolean key creates a hot partition, so recreate the container with a high-cardinality partition key like waferBatchId", "Eventual consistency throttles writes, so raise the account consistency level to Strong", "Cosmos DB limits containers to two documents per second unless vector indexing is enabled", "Point reads caused the write spikes, so replace them with cross-partition SQL queries"], "answer": 1, "explanations": ["A two-value partition key funnels nearly every write onto one physical partition, so switching to a high-cardinality key spreads throughput evenly.", "Strong consistency increases read costs and replication latency without relieving a hot physical partition.", "Cosmos DB scales far beyond two writes per second when keys distribute cleanly, and vector indexing does not solve partition skew.", "Point reads minimize Request Unit usage, whereas cross-partition SQL queries fan out across partitions and cost more."]}, {"id": "ironbark-sb-premium-payload", "objective": "D3.1.1", "scenario": "Ironbark Forestry must queue 15-megabyte thermal drone batches through Azure Service Bus inside a private virtual network. Its current Standard namespace rejects messages over 256 kilobytes.", "question": "Which Azure Service Bus tier supports both large payloads and private virtual network isolation?", "options": ["Service Bus Basic tier with duplicate detection enabled", "Service Bus Standard tier with extra topic subscriptions", "Azure Event Grid custom topics with subject filtering", "Service Bus Premium tier supporting payloads up to 100 megabytes and virtual networks"], "answer": 4, "explanations": ["Basic tier supports queues only with a 256-kilobyte cap and no virtual network isolation, so large batches are rejected immediately.", "Standard tier stays capped at 256 kilobytes per message, which means adding extra subscriptions never lifts the payload limit.", "Event Grid routes lightweight notifications for small payloads, so it is the wrong choice for 15-megabyte queued work batches.", "Service Bus Premium allocates dedicated messaging resources with virtual network isolation, which means it handles 15-megabyte payloads cleanly up to 100 megabytes."]}, {"id": "larkspur-kv-purge-protection", "objective": "D4.1.1", "scenario": "Larkspur Diagnostics enabled soft-delete protection on its production Azure Key Vault. Compliance also requires blocking even privileged administrators from permanently purging a deleted vault during the ninety-day retention window.", "question": "Which Azure Key Vault setting enforces that mandatory retention guard?", "options": ["Switch the vault from RBAC to legacy vault access policies", "Enable purge protection on the Azure Key Vault", "Store a backup copy of every secret in Azure App Configuration", "Pin every application to a versioned secret link"], "answer": 2, "explanations": ["Legacy access policies govern data permissions and still allow an authorized administrator to purge a soft-deleted vault.", "Purge protection enforces the full retention period on a soft-deleted vault, so nobody can permanently destroy secrets before the window expires.", "Copying secrets into App Configuration breaks secret isolation because App Configuration is designed for non-secret settings.", "Versioned secret links freeze secret retrieval to one revision and do nothing to prevent vault purging."]}, {"id": "redstone-appservice-websites-port", "objective": "D1.1.3", "scenario": "Redstone Transit deploys a FastAPI container listening on port 8000 to Linux Azure App Service. Container logs show Uvicorn booted cleanly, yet requests return HTTP 502 after App Service probes port 80.", "question": "Which Azure App Service application setting routes incoming HTTP traffic to the container?", "options": ["Set WEBSITES_PORT to 8000 in App Service application settings", "Set acrUseManagedIdentityCreds to false on the web app", "Add a Kubernetes Service pod selector to the Dockerfile", "Enable Multiple revision mode on the App Service Plan"], "answer": 1, "explanations": ["Setting WEBSITES_PORT to 8000 tells Linux App Service where your container listens, so incoming requests stop failing with HTTP 502.", "Managed Identity registry pulls only govern downloading the image from ACR, so changing that setting cannot fix port routing after boot.", "Kubernetes pod selectors belong strictly to AKS manifests, which means adding one to a Dockerfile has zero effect on App Service.", "Multiple revision mode belongs to Azure Container Apps, so that setting does not exist on Azure App Service."]}, {"id": "silverleaf-pg-operator-mismatch", "objective": "D2.2.5", "scenario": "Silverleaf Insurance created a pgvector HNSW index using vector_cosine_ops on its claims table in Azure Database for PostgreSQL. When a developer sorts with order by embedding <-> query_vector, EXPLAIN ANALYZE shows a sequential scan.", "question": "Why did PostgreSQL ignore the HNSW index on this query?", "options": ["HNSW indexes only work when the table has fewer than ten thousand rows", "PostgreSQL requires PgBouncer before any pgvector index can be scanned", "Cosine indexes require converting the embedding column to JSONB first", "The query used the L2 distance operator instead of the cosine distance operator matching the index"], "answer": 4, "explanations": ["HNSW indexes are specifically built for large vector tables and remain active well past ten thousand rows.", "PgBouncer pools client connections and has no bearing on whether the PostgreSQL planner chooses an index scan.", "pgvector indexes operate on native vector columns, so converting embeddings to JSONB breaks vector indexing completely.", "The angle-bracket dash operator computes L2 distance, so PostgreSQL skips a cosine operator-class index until the query uses the cosine operator."]}, {"id": "crestview-eg-deadletter-blob", "objective": "D3.1.2", "scenario": "Crestview Avionics publishes maintenance CloudEvents through Azure Event Grid. When a partner webhook stays down past the twenty-four-hour retry window, undelivered events must be saved for later replay.", "question": "What should Crestview configure on the Event Grid event subscription?", "options": ["Switch the topic from CloudEvents to an Azure Service Bus Basic queue", "Lower the Event Grid retry count to one attempt", "Configure Event Grid dead-lettering targeting an Azure Blob Storage container", "Enable peek-lock mode on the partner HTTP webhook"], "answer": 3, "explanations": ["Replacing the topic breaks Event Grid push subscriptions, and Basic queues are never a valid Event Grid dead-letter destination.", "Reducing retry attempts drops events faster during brief outages because fewer retries run, without saving expired deliveries anywhere.", "Event Grid writes expired deliveries to a configured Azure Blob Storage dead-letter container, so teams preserve and replay them safely later.", "Peek-lock is a pull-based Service Bus receive mode, which means it does not apply to Event Grid webhook pushes."]}, {"id": "thornhill-otel-custom-span", "objective": "D4.2.1", "scenario": "Thornhill Retail enabled azure-monitor-opentelemetry on its FastAPI pricing service, capturing HTTP calls automatically. Engineers now need exact timing for a local discount-rules helper tagged with store_tier.", "question": "How should Thornhill instrument that internal Python helper in OpenTelemetry?", "options": ["Print store_tier and timestamps to standard output inside the helper", "Wrap the helper in a custom OpenTelemetry trace span and set store_tier as a span attribute", "Lower telemetry sampling to five percent across the FastAPI app", "Add a second Application Insights resource group for the helper"], "answer": 2, "explanations": ["Plain standard output lines stay isolated in text logs, so they never attach child timings or attributes to the distributed trace.", "Creating a custom trace span records exact start and end timings inside the parent trace, which means KQL can filter directly by store_tier.", "Telemetry sampling only trims how many traces get ingested, so lowering it never measures an uninstrumented Python helper.", "Resource groups only organize Azure billing and lifecycle, which means creating another one adds zero spans to OpenTelemetry."]}, {"id": "briarwood-aca-internal-ingress", "objective": "D1.2.1", "scenario": "Briarwood Logistics hosts a public gateway and a private embedding scorer in the same Azure Container Apps environment. The scorer must accept HTTP calls from the gateway while blocking all public internet traffic.", "question": "How should Briarwood configure ingress on the embedding scorer Container App?", "options": ["Enable external ingress and hide the address in a ConfigMap", "Disable ingress completely so no HTTP traffic reaches the container", "Move the scorer to an Azure App Service public slot", "Enable ingress limited to the Container Apps environment as internal only"], "answer": 4, "explanations": ["External ingress exposes a public endpoint on the internet, so hiding its hostname in a ConfigMap gives zero network protection.", "Disabling ingress stops all HTTP routing, which means even the sibling gateway in the same environment cannot reach the scorer.", "An App Service slot exposes a public hostname by default, so it violates the rule blocking public internet reachability.", "Internal ingress restricts HTTP routing to sibling apps inside the same Container Apps environment, so the gateway connects while public callers stay blocked."]}, {"id": "cobalt-cosmos-composite-index", "objective": "D2.1.2", "scenario": "Cobalt Photonics queries Azure Cosmos DB for NoSQL defects sorted by severity descending and loggedAt ascending. Cosmos DB rejects the query because the required multi-field index is missing.", "question": "What must Cobalt add to the container indexing policy?", "options": ["A DiskANN vector index over both severity and loggedAt", "A composite index matching severity descending followed by loggedAt ascending", "Strong consistency on the Cosmos DB account", "A soft-delete flag with a short time to live"], "answer": 2, "explanations": ["DiskANN accelerates approximate vector similarity searches on embeddings, so it cannot satisfy scalar multi-property sorting.", "Cosmos DB requires a composite index declaring both properties and their sort directions, which means adding it lets the multi-field sort run cleanly.", "Consistency levels control read freshness across replicas, so switching to Strong never fixes a missing multi-field sort index error.", "Soft-delete flags and time to live manage Change Feed removals, so they have nothing to do with query sorting."]}, {"id": "ironbark-func-durable-fanout", "objective": "D3.2.1", "scenario": "Ironbark Forestry needs a serverless Python workflow on Azure Functions that scores 120 satellite map sectors concurrently and writes one combined wildfire report only after every sector completes.", "question": "Which Durable Functions pattern coordinates those parallel tasks cleanly?", "options": ["Fan-out and fan-in using an orchestrator function scheduling parallel activity functions", "A single HTTP trigger sleeping inside a serial Python loop", "An Event Grid subscription pushing 120 duplicate webhooks to a storage table", "A Redis Pub/Sub channel broadcasting sector numbers without acknowledgments"], "answer": 1, "explanations": ["Durable Functions fan-out and fan-in lets an orchestrator launch all 120 activities in parallel, so aggregation runs right after every sector completes.", "Running 120 heavy sectors serially inside one HTTP trigger adds huge latency, which means the call risks hitting serverless timeouts.", "Event Grid delivers independent events with no built-in join barrier, so it cannot wait until all 120 jobs complete before summarizing.", "Redis Pub/Sub is fire-and-forget, which means it cannot track completion across 120 distributed worker executions."]}, {"id": "larkspur-appconfig-sentinel", "objective": "D4.1.2", "scenario": "Larkspur Diagnostics updates ten linked model thresholds in Azure App Configuration. Running Python services must reload all ten settings together cleanly rather than reading a half-updated mix.", "question": "Which Azure App Configuration pattern guarantees an atomic configuration refresh?", "options": ["Poll every individual key on a different timer interval", "Move all ten thresholds into ten separate Key Vault secrets", "Update the ten keys first, then change one watched sentinel key to trigger a full reload", "Restart every container manually after each key edit"], "answer": 3, "explanations": ["Polling each key on separate timers increases the chance that an app reads five new values alongside five old ones.", "Non-secret thresholds belong in App Configuration, and splitting them across Key Vault secrets still lacks atomic reload.", "Watching a single sentinel key lets the App Configuration client library refresh every setting together only after all edits are in place.", "Manual container restarts cause operational toil and interrupt traffic where dynamic sentinel refresh handles updates smoothly."]}, {"id": "redstone-acr-base-trigger", "objective": "D1.1.2", "scenario": "Redstone Transit maintains a hardened Python base image in Azure Container Registry. Whenever security patches update that base image, twelve downstream transit microservices must rebuild automatically.", "question": "Which Azure Container Registry Tasks capability automates those downstream rebuilds?", "options": ["Running az acr build manually from a developer laptop after every patch", "An ACR Task configured with a base-image update trigger", "Setting an image lock on every downstream tag", "Deploying all twelve services as App Service sidecar containers"], "answer": 2, "explanations": ["Manual quick builds depend on human follow-through across twelve repositories, so urgent security patches can easily miss downstream services.", "ACR Tasks watch the base image in the registry, which means every dependent microservice rebuilds automatically whenever a patch lands.", "Image locks stop accidental overwrites or deletes, so they never trigger rebuilds when a base layer changes.", "Sidecar containers co-locate runtime processes on App Service, which means they do not automate container registry builds."]}, {"id": "silverleaf-pg-vector-column", "objective": "D2.2.2", "scenario": "Silverleaf Insurance stores 1536-dimensional embeddings from text-embedding-3-small in Azure Database for PostgreSQL. The schema must enforce exact vector dimensions and join cleanly via foreign keys to a policies table.", "question": "How should Silverleaf define the embedding column in the PostgreSQL table?", "options": ["Store the numbers as a comma-separated plain text column", "Store the numbers inside an untyped JSONB document with no relational keys", "Define a native vector(1536) column alongside typed relational foreign-key columns", "Create 1536 separate numeric columns on the claims table"], "answer": 3, "explanations": ["Plain text columns cannot enforce vector length, so they block pgvector distance operators and vector indexes completely.", "JSONB fits flexible metadata attributes, yet pgvector similarity operators require a native vector column, so JSONB cannot be indexed by HNSW.", "A typed vector(1536) column enforces exact dimensions for pgvector indexing, while relational foreign keys keep strict links to the policies table.", "Splitting one embedding across 1536 scalar columns breaks pgvector indexing, which means every similarity query becomes unmanageable."]}, {"id": "crestview-func-premium-plan", "objective": "D3.2.2", "scenario": "Crestview Avionics runs heavy Python flight-telemetry analysis on Azure Functions that requires pre-warmed dedicated virtual machines, unlimited run duration, and virtual network integration with predictable capacity.", "question": "Which Azure Functions hosting plan meets all three requirements?", "options": ["Azure Functions Premium plan", "Legacy Consumption plan", "Azure Container Registry Basic tier", "Azure Managed Redis Balanced tier"], "answer": 1, "explanations": ["The Azure Functions Premium plan provides pre-warmed dedicated instances, virtual network integration, and unbounded runtime, so all three requirements are met.", "The legacy Consumption plan enforces timeouts and lacks virtual network integration, which means heavy private workloads fail on it.", "Azure Container Registry stores container images rather than running code, so it cannot host live Azure Functions.", "Azure Managed Redis is an in-memory data store, which means it cannot execute serverless Python functions."]}, {"id": "thornhill-kql-failed-requests", "objective": "D4.2.2", "scenario": "Thornhill Retail's checkout service began returning HTTP 500 errors after a morning release. Engineers want an Application Insights KQL query counting failed requests over the last hour by endpoint and status code.", "question": "Which Kusto Query Language query returns that exact breakdown?", "options": ["traces | where severityLevel == 1 | summarize avg(itemCount) by cloud_RoleName", "dependencies | where timestamp > ago(7d) | summarize min(duration) by target", "requests | where success == true | summarize percentile(duration, 50) by name", "requests | where timestamp > ago(1h) and success == false | summarize count() by name, resultCode"], "answer": 4, "explanations": ["The traces table stores application log lines rather than HTTP outcomes, so filtering severity level 1 misses failed requests.", "The dependencies table tracks outbound calls over seven days, which means it never counts incoming HTTP 500 errors.", "Filtering for success equals true keeps only healthy calls, so every HTTP 500 error disappears from the output.", "Filtering requests to the last hour with success set to false isolates failures, and grouping by name and resultCode pinpoints each broken endpoint."]}, {"id": "briarwood-aks-crashloop", "objective": "D1.2.4", "scenario": "Briarwood Logistics pushes a new warehouse-routing container to Azure Kubernetes Service. Running kubectl get pods shows the image pulled cleanly, yet the pod cycles in CrashLoopBackOff with five restarts.", "question": "Which diagnostic command reveals the Python traceback from the container run that just exited?", "options": ["Run kubectl get endpoints to check Service routing rules", "Run az acr task list to inspect cloud build history", "Run kubectl logs --previous on the failing pod", "Run kubectl delete pvc to reset persistent storage"], "answer": 3, "explanations": ["Service endpoints show network routing for ready pods, so they never reveal a container runtime traceback.", "ACR Task history only shows how the image was built, whereas this image already pulled cleanly and crashed at runtime.", "Running kubectl logs with the previous flag reads the last terminated container instance, which means you see the exact Python traceback immediately.", "Deleting a PersistentVolumeClaim wipes durable data without explaining why the Python container exited."]}, {"id": "cobalt-redis-entraid", "objective": "D2.3.1", "scenario": "Cobalt Photonics deploys a Python vision-cache client talking to Azure Managed Redis. Corporate security disables shared Redis access keys completely across every environment.", "question": "How should the Python service authenticate to Azure Managed Redis?", "options": ["Use Microsoft Entra ID with Managed Identity, a Redis access policy assignment, and redis-entraid", "Connect without authentication over an unencrypted network port", "Embed the primary Redis access key inside a Kubernetes ConfigMap", "Reuse an Azure Container Registry AcrPull token for Redis commands"], "answer": 1, "explanations": ["Azure Managed Redis supports passwordless Microsoft Entra ID tokens via Managed Identity, access policies, and redis-entraid, so no shared keys exist.", "Azure Managed Redis enforces TLS and identity checks, which means unauthenticated network connections are rejected outright.", "Shared access keys are disabled by policy, and ConfigMaps store plain text, so embedding a key fails both security and runtime login.", "AcrPull tokens only authorize container registry downloads, which means Azure Managed Redis rejects them."]}, {"id": "ironbark-sb-sessions-order", "objective": "D3.1.1", "scenario": "Ironbark Forestry processes sequential timber-sensor updates on an Azure Service Bus queue with ten parallel workers. Every update for the same forestBlockId must be processed strictly in arrival order.", "question": "Which Azure Service Bus feature guarantees per-block ordered delivery across concurrent workers?", "options": ["Increase the queue maximum delivery count to fifty", "Enable message sessions on the queue and set session_id to forestBlockId", "Switch workers from peek-lock mode to receive-and-delete mode", "Replace the Service Bus queue with Azure Event Grid webhooks"], "answer": 2, "explanations": ["Maximum delivery count only controls retries before dead-lettering, so raising it never enforces ordered message delivery.", "Message sessions lock all messages sharing a session_id to one worker at a time, which means every forest block processes strictly in order.", "Receive-and-delete removes messages before completion, so worker crashes drop updates without preserving arrival order.", "Event Grid delivers push notifications without per-key worker locks, which means parallel handlers can still process updates out of order."]}, {"id": "larkspur-kv-rbac-model", "objective": "D4.1.1", "scenario": "Larkspur Diagnostics provisions a new Azure Key Vault shared by three microservices. Each service must read only its own named secret under unified Azure audit and governance rules.", "question": "Which Azure Key Vault permission model supports individual secret scoping and unified governance?", "options": ["Legacy vault access policies scoped across the whole vault", "Storing each service secret in an App Configuration label instead", "Disabling authentication inside a shared resource group", "Azure role-based access control assigned at the individual secret scope"], "answer": 4, "explanations": ["Legacy vault access policies apply across the entire vault, so they cannot restrict a service to one single secret.", "App Configuration stores non-secret settings without Key Vault hardware protection, so moving secrets there breaks security.", "Azure Key Vault enforces identity checks on every call, which means anonymous data-plane access inside a resource group is impossible.", "Azure RBAC supports fine-grained role assignments down to an individual secret, so each service reads only its own secret under unified auditing."]}, {"id": "redstone-aca-keda-http", "objective": "D1.2.2", "scenario": "Redstone Transit runs a synchronous route-scoring web service on Azure Container Apps. Traffic spikes to 400 concurrent requests during rush hour, drops to zero overnight, and each replica handles twenty concurrent requests smoothly.", "question": "Which scaling setup keeps latency steady during rush hour and cuts overnight compute to zero?", "options": ["A KEDA HTTP concurrency scale rule set to twenty concurrent requests with minimum replicas at zero", "A fixed minimum of twenty replicas running twenty-four hours a day", "Moving the web service to an App Service Basic tier with manual scaling", "Disabling ingress whenever concurrency passes twenty requests"], "answer": 1, "explanations": ["An HTTP concurrency scale rule adds replicas once requests cross twenty per container, and setting minimum replicas to zero cuts overnight compute.", "Pinning twenty replicas around the clock wastes budget during quiet nights, so it fails the zero-overnight requirement.", "App Service Basic plans cannot scale to zero overnight, which means they keep billing when commuter traffic disappears.", "Disabling ingress blocks live commuter traffic altogether instead of scaling replicas to handle the burst."]}, {"id": "silverleaf-cosmos-cf-token", "objective": "D2.1.4", "scenario": "Silverleaf Insurance runs a Python Change Feed worker on Azure Cosmos DB for NoSQL to refresh claim embeddings. After the container restarted, the worker reprocessed every document from day one and duplicated alerts.", "question": "What did the worker fail to persist between Change Feed polls?", "options": ["The container's DiskANN vector index definition", "The account's Session consistency token", "The Change Feed continuation token returned after each batch", "The document's soft-delete time to live property"], "answer": 3, "explanations": ["Vector index definitions govern similarity queries on the container, so they never track a worker's Change Feed read offset.", "Session consistency tokens preserve read-your-own-writes for one client, which means they do not bookmark Change Feed batches.", "Persisting the continuation token bookmarks your exact Change Feed position, so a restarted worker resumes cleanly without replaying old documents.", "Soft-delete time to live controls automatic item expiry, so it never records where a Change Feed poll stopped."]}, {"id": "crestview-eg-cloudevents", "objective": "D3.1.2", "scenario": "Crestview Avionics sends flight-status alerts from Azure Event Grid to partner Linux services that expect an open, vendor-neutral JSON envelope carrying source, type, subject, and data fields.", "question": "Which event schema should Crestview select when creating the Event Grid custom topic?", "options": ["Legacy proprietary Event Grid schema", "Raw comma-separated text rows", "Kubernetes YAML manifest format", "CloudEvents 1.0 schema"], "answer": 4, "explanations": ["The legacy Event Grid schema uses Azure-specific field names, so external partners expecting the open envelope must write custom parsers.", "Event Grid delivers structured JSON event envelopes, which means raw comma-separated rows are not a supported topic schema.", "Kubernetes manifests declare cluster workloads, so YAML manifests are never used as an Event Grid event schema.", "CloudEvents 1.0 is the open cross-platform envelope supported natively by Event Grid, which means partner webhooks receive standard source, type, subject, and data fields."]}, {"id": "thornhill-otel-metrics-signal", "objective": "D4.2.1", "scenario": "Thornhill Retail wants a 24-hour Application Insights chart tracking the live number of pending order jobs per minute without storing millions of individual request span records.", "question": "Which OpenTelemetry telemetry signal fits aggregated numeric time-series health best?", "options": ["OpenTelemetry metrics", "OpenTelemetry distributed traces only", "Unstructured plain text standard output logs", "Kubernetes Pod startup probe events"], "answer": 1, "explanations": ["OpenTelemetry metrics aggregate numeric measurements across time intervals cheaply, so a 24-hour queue chart avoids storing millions of span records.", "Distributed traces capture detailed per-request hop timelines, which means emitting full traces just for one counter inflates ingestion cost.", "Unstructured standard output logs require heavy text parsing because they lack lightweight numeric aggregation.", "Startup probe events only fire during container boot, so they cannot track application queue depth across twenty-four hours."]}, {"id": "briarwood-acr-digest-pin", "objective": "D1.1.1", "scenario": "Briarwood Logistics deploys a container referenced only by a mutable v2 tag. After a teammate pushed a hotfix over v2, newly scaled replicas pulled different code than older running replicas.", "question": "How can Briarwood guarantee every replica runs the exact same bit-for-bit image build?", "options": ["Switch the registry from Standard tier to Basic tier", "Pin the deployment manifest to the immutable image digest or a locked semantic tag", "Increase container memory limits in the deployment manifest", "Disable image caching on every cluster node"], "answer": 2, "explanations": ["Registry tiers govern storage, throughput, and geo-replication, so downgrading to Basic never stops a mutable tag from drifting.", "Pinning an immutable image digest or locking a semantic tag guarantees identical layers, so every autoscaled replica runs the exact same build.", "Memory limits govern runtime container resources, which means they never control which image layers the cluster pulls.", "Disabling node caching forces fresh pulls from the registry, so it actually spreads an overwritten mutable tag faster."]}, {"id": "cobalt-pg-efsearch-recall", "objective": "D2.2.3", "scenario": "Cobalt Photonics searches two million wafer-defect embeddings with a pgvector HNSW index in Azure Database for PostgreSQL. Latency is 4 milliseconds, yet engineers notice relevant matches occasionally drop out of the top ten.", "question": "Which query-time setting improves vector search recall without rebuilding the HNSW index?", "options": ["Lower shared buffers so PostgreSQL reads more pages from disk", "Switch the query from cosine distance to exact text matching", "Drop the HNSW index and convert the column to JSONB", "Increase hnsw.ef_search for the query session or transaction"], "answer": 4, "explanations": ["Shrinking shared buffers forces slow disk reads, which hurts query latency without improving approximate graph recall.", "Exact text matching compares raw characters, so it cannot rank geometric similarity between wafer-defect embeddings.", "Dropping the HNSW index forces full sequential scans, and converting vectors to JSONB breaks pgvector operators completely.", "Raising hnsw.ef_search expands the candidate pool searched during HNSW traversal, which means recall climbs immediately without rebuilding the index."]}, {"id": "ironbark-func-cosmos-trigger", "objective": "D3.2.1", "scenario": "Ironbark Forestry wants a serverless Python Azure Function to fire automatically whenever a new sensor report is inserted or updated in Azure Cosmos DB for NoSQL, without writing custom polling loops.", "question": "Which Azure Functions trigger binds directly to the Cosmos DB Change Feed?", "options": ["An HTTP trigger running a scheduled while loop", "A Service Bus topic trigger listening on a storage table", "A Cosmos DB trigger configured with a lease container", "A Redis Pub/Sub trigger pointing at the Cosmos DB endpoint"], "answer": 3, "explanations": ["An HTTP trigger needs an incoming web call, and polling in a loop wastes executions while risking function timeouts.", "Service Bus triggers react to Service Bus messages, so they cannot listen to Cosmos DB document mutations.", "The Cosmos DB trigger listens to the Change Feed natively and checkpoints progress in a lease container, so no custom polling loop is needed.", "Redis Pub/Sub is an ephemeral Redis broadcast feature, which means it cannot trigger on Cosmos DB inserts or updates."]}, {"id": "larkspur-appconfig-kvref-403", "objective": "D4.1.2", "scenario": "Larkspur Diagnostics linked an Azure Key Vault reference inside Azure App Configuration and granted the app's Managed Identity App Configuration Data Reader. Plain settings load fine, yet the secret fails with HTTP 403.", "question": "Which missing permission resolves the HTTP 403 error?", "options": ["Grant the app's Managed Identity Key Vault Secrets User on the target Azure Key Vault", "Upgrade the app's role to App Configuration Data Owner", "Copy the raw secret text directly into an App Configuration key", "Add a prod configuration label to the Key Vault reference"], "answer": 1, "explanations": ["App Configuration only returns the Key Vault pointer, so the app's own Managed Identity needs Key Vault Secrets User to fetch the secret value.", "App Configuration Data Owner grants write rights in App Configuration and still provides zero permission inside Key Vault.", "Copying raw secrets into App Configuration violates secret isolation and removes Key Vault auditing and rotation.", "Configuration labels separate environments like dev and prod, yet they never grant Key Vault read authorization."]}, {"id": "redstone-appservice-env-leak", "objective": "D1.1.3", "scenario": "A security audit of Redstone Transit's private Azure Container Registry finds a local .env file holding database passwords baked inside the App Service container image layers.", "question": "How should Redstone fix the leak and supply credentials safely on Azure App Service?", "options": ["Keep the .env file in the image because the Azure Container Registry is private", "Base64-encode the .env file before running the next cloud build", "Exclude .env via .dockerignore, rotate the leaked passwords, and inject them via App Service settings referencing Key Vault", "Rename the .env file to config.txt inside the Dockerfile"], "answer": 3, "explanations": ["Anyone with AcrPull access can inspect container layers, so leaving a secret file inside a private registry image still fails audits.", "Base64 encoding is instantly reversible, which means it offers zero encryption inside container layers.", "Excluding .env via .dockerignore stops future leaks, rotating invalidates exposed passwords, and Key Vault references inject secrets cleanly at runtime.", "Renaming a credential file leaves the raw passwords inside the image layer, so the security leak remains intact."]}, {"id": "silverleaf-cosmos-controlplane-rbac", "objective": "D2.1.1", "scenario": "Silverleaf Insurance assigns its automation identity the Cosmos DB Built-in Data Contributor RBAC role and runs Python client code to create a brand-new database and container. The call fails with a forbidden error.", "question": "Why did the creation call fail, and how should Silverleaf provision the database and container?", "options": ["Data Contributor only works when Strong consistency is enabled on the account", "Cosmos DB data-plane RBAC authorizes item operations only, so create databases and containers via control-plane permissions or Azure CLI first", "Python client code cannot read or write Cosmos DB without an account master key", "Serverless Cosmos DB accounts forbid creating more than one container"], "answer": 2, "explanations": ["Consistency levels govern read freshness and never change RBAC permissions for creating databases or containers.", "Cosmos DB data-plane roles authorize item reads and writes, whereas creating databases and containers is a control-plane operation handled via Azure CLI or management roles.", "The Cosmos DB Python client supports passwordless DefaultAzureCredential cleanly for data operations once containers exist.", "Serverless accounts support multiple containers cleanly when created through control-plane management commands."]}, {"id": "crestview-func-azurite", "objective": "D3.2.2", "scenario": "Crestview Avionics engineers want to run and debug a Python v2 Azure Function triggered by a queue locally on their laptops without connecting to a cloud storage account or incurring cloud charges.", "question": "Which local tool pair supports running Azure Functions offline?", "options": ["kubectl paired with an AKS PersistentVolumeClaim", "psql paired with built-in PgBouncer", "Azure CLI az acr build paired with Key Vault", "Azure Functions Core Tools paired with the Azurite local storage emulator"], "answer": 4, "explanations": ["kubectl and PersistentVolumeClaims manage remote Kubernetes clusters, so they cannot run local serverless function triggers offline.", "psql and PgBouncer work with PostgreSQL servers, which means they do not emulate Azure Functions triggers or storage queues.", "az acr build builds container images remotely in Azure, so it neither runs offline nor hosts local Azure Functions.", "Azure Functions Core Tools runs the Python v2 runtime locally, and Azurite emulates storage queues offline, so developers debug with zero cloud charges."]}, {"id": "thornhill-kql-dependencies-p95", "objective": "D4.2.2", "scenario": "Thornhill Retail's web service slowed down, and engineers suspect an outbound call to PostgreSQL, Redis, or an external model endpoint. They need median and p95 durations per downstream service over six hours.", "question": "Which Application Insights KQL query surfaces the slowest external dependency?", "options": ["requests | where timestamp > ago(6h) | summarize count() by client_City", "exceptions | where timestamp > ago(6h) | summarize count() by type", "dependencies | where timestamp > ago(6h) | summarize p50=percentile(duration, 50), p95=percentile(duration, 95) by target, type", "customMetrics | where timestamp > ago(6h) | summarize max(value) by name"], "answer": 3, "explanations": ["The requests table records incoming HTTP calls by city, so it cannot separate outbound PostgreSQL, Redis, or HTTP latencies.", "The exceptions table counts thrown errors, which means slow successful calls to external dependencies never appear there.", "Querying dependencies with fiftieth and ninety-fifth duration percentiles by target and type pinpoints the exact slow downstream service immediately.", "Custom metrics hold application-defined counters, so they lack automatic outbound dependency duration tracking."]}, {"id": "briarwood-aks-configmap", "objective": "D1.2.3", "scenario": "Briarwood Logistics runs a warehouse-vision Deployment on Azure Kubernetes Service and changes non-sensitive threshold values weekly across dev and prod without wanting to rebuild container images.", "question": "Which Kubernetes object externalizes those plain settings cleanly in YAML manifests?", "options": ["A Kubernetes ConfigMap mounted as files or injected as environment variables", "A Kubernetes Service exposing a cluster load balancer", "A PersistentVolumeClaim attached to each node disk", "An ACR image lock applied to the latest tag"], "answer": 1, "explanations": ["ConfigMaps keep non-sensitive settings separate from container images, so teams adjust weekly thresholds per environment without rebuilding images.", "A Kubernetes Service routes network traffic to matching pods, which means it never supplies application threshold files.", "PersistentVolumeClaims bind durable Azure disks for stateful storage, so they are overkill for lightweight text configuration.", "ACR image locks prevent tag overwrites in the registry and never inject runtime configuration into AKS pods."]}, {"id": "cobalt-pg-pgbouncer-transaction", "objective": "D2.2.6", "scenario": "Cobalt Photonics runs 400 bursty Python serverless workers against Azure Database for PostgreSQL through built-in PgBouncer. Workers hold connections idle between short queries, exhausting server connection slots.", "question": "Which PgBouncer pooling mode frees each backend connection right after a transaction finishes?", "options": ["Session pooling mode keeping each client bound until disconnect", "Direct unpooled TLS connections bypassing PgBouncer", "Transaction pooling mode returning the server connection after every commit or rollback", "Burstable tier pooling with shared buffers disabled"], "answer": 3, "explanations": ["Session pooling ties a backend connection to one client until disconnect, so idle workers still exhaust server connection slots.", "Bypassing PgBouncer forces every worker to open a dedicated PostgreSQL process, which makes connection exhaustion even worse.", "Transaction pooling returns each server connection right after a transaction commits or rolls back, so 400 bursty workers share far fewer backends.", "Built-in PgBouncer is unsupported on the Burstable tier, and disabling shared buffers starves PostgreSQL memory."]}, {"id": "ironbark-sb-lock-renewal", "objective": "D3.1.1", "scenario": "Ironbark Forestry's wildfire worker reads Azure Service Bus queue messages in peek-lock mode. Each job takes three minutes, while the queue lock expires after sixty seconds, causing a second worker to duplicate work.", "question": "How should Ironbark prevent duplicate processing during three-minute jobs?", "options": ["Switch the worker to receive-and-delete mode so locks never expire", "Lower the queue maximum delivery count to one", "Move the queue to Azure Event Grid with a sixty-second retry", "Renew the message lock periodically during work or raise the queue lock duration up to five minutes"], "answer": 4, "explanations": ["Receive-and-delete removes messages on pickup, so a mid-job worker crash drops wildfire payloads permanently.", "Lowering maximum delivery count sends timed-out messages to the dead-letter queue sooner, so it never helps three-minute jobs finish.", "Event Grid is a push event router, which means it lacks durable pull-based worker locks for long-running jobs.", "Renewing the lock with the Python client or raising lock duration up to five minutes keeps the message hidden, so duplicate workers stay out."]}, {"id": "larkspur-kv-eventgrid-expiry", "objective": "D4.1.1", "scenario": "Larkspur Diagnostics wants an automated Azure Function to run thirty days before a lab-partner service secret expires in Azure Key Vault so secret rotation completes without manual calendar reminders.", "question": "Which Azure integration notifies the Azure Function automatically before secret expiry?", "options": ["A Cosmos DB Change Feed trigger polling Key Vault every minute", "An Azure Event Grid subscription listening for Key Vault SecretNearExpiry events", "A Kubernetes liveness probe checking the Key Vault endpoint", "An App Configuration feature flag toggled thirty days in advance"], "answer": 2, "explanations": ["The Cosmos DB Change Feed emits container document changes only, so it never monitors Key Vault secret lifecycles.", "Key Vault publishes SecretNearExpiry events natively to Event Grid, which means an Azure Function triggers automatically thirty days before expiry.", "Liveness probes restart unhealthy containers and never track Key Vault secret expiration timestamps.", "Feature flags toggle runtime code paths, so they still depend on manual changes rather than automatic expiry alerts."]}, {"id": "redstone-aca-vs-aks-choice", "objective": "D1.2.1", "scenario": "Redstone Transit wants to deploy a containerized fare-prediction service that scales to zero overnight, splits live traffic across canary revisions, and avoids managing Kubernetes cluster nodes or upgrades.", "question": "Which Azure container hosting service matches all three requirements?", "options": ["Azure Kubernetes Service with manual node upgrades", "Azure App Service Basic Linux plan", "Azure Container Apps", "Azure Container Registry Tasks"], "answer": 3, "explanations": ["AKS gives full Kubernetes cluster control, yet it requires managing node pools and cluster upgrades that Redstone wants to avoid.", "App Service Basic plans cannot scale to zero overnight and lack Container Apps revision traffic splitting, so two requirements fail.", "Azure Container Apps combines scale-to-zero, built-in canary revision splitting, and zero node management, so it fits all three goals.", "ACR Tasks build and test container images in the cloud, which means they do not serve live production web services."]}, {"id": "silverleaf-cosmos-bounded-staleness", "objective": "D2.1.2", "scenario": "Silverleaf Insurance replicates its Azure Cosmos DB for NoSQL claims catalog across regions. Regional dashboards can accept reads lagging writes by at most five seconds or one hundred updates while keeping updates strictly ordered.", "question": "Which Cosmos DB consistency level enforces that bounded lag window without Strong consistency's global write penalty?", "options": ["Bounded Staleness consistency", "Eventual consistency", "Strong consistency", "Consistent Prefix consistency"], "answer": 1, "explanations": ["Bounded Staleness keeps reads ordered within a fixed time or update lag window, so Silverleaf avoids Strong consistency's global write penalty.", "Eventual consistency gives no ordering guarantee and sets no maximum lag bound, so stale out-of-order reads can occur.", "Strong consistency enforces zero lag, which adds cross-region write latency and roughly doubles read Request Units.", "Consistent Prefix preserves write order, yet it sets no five-second or hundred-update lag ceiling."]}, {"id": "crestview-eg-advanced-filter", "objective": "D3.1.2", "scenario": "Crestview Avionics publishes turbine-inspection CloudEvents to Azure Event Grid. An alert handler must receive events only when the nested numeric field data.vibrationScore exceeds 0.85.", "question": "Which Event Grid event subscription feature evaluates numeric thresholds inside event data?", "options": ["Subject begins-with and ends-with string filters alone", "Advanced filters using numeric comparison operators on payload fields", "Increasing the Event Grid exponential retry window to twenty-four hours", "Switching the topic from CloudEvents to Service Bus queues"], "answer": 2, "explanations": ["Subject prefix and suffix filters only check text on the subject string, so they cannot evaluate numeric payload fields.", "Event Grid advanced filters run numeric greater-than checks on nested payload fields, which means only events above 0.85 reach the handler.", "Retry windows govern failed delivery backoff, so lengthening them never filters events by vibration score.", "Switching to a Service Bus queue drops Event Grid push delivery and still lacks native JSON payload filters."]}, {"id": "thornhill-otel-distro", "objective": "D4.2.1", "scenario": "Thornhill Retail wants its Python FastAPI microservice to send vendor-neutral OpenTelemetry traces, metrics, and logs straight into Application Insights with minimal setup and automatic HTTP instrumentation.", "question": "Which official Python package and configuration should Thornhill use?", "options": ["Print JSON lines to stdout and parse them with psql", "Configure an Azure Container Registry Task to upload log files hourly", "Embed a Cosmos DB Change Feed worker inside FastAPI middleware", "Install azure-monitor-opentelemetry and pass the Application Insights connection string"], "answer": 4, "explanations": ["psql queries PostgreSQL databases, so it neither ingests stdout logs nor emits distributed OpenTelemetry traces.", "ACR Tasks build container images in the registry, which means they never stream live telemetry to Application Insights.", "Cosmos DB Change Feed monitors document changes rather than instrumenting FastAPI requests and metrics.", "Installing azure-monitor-opentelemetry with the Application Insights connection string enables automatic instrumentation, so traces, metrics, and logs flow cleanly."]}, {"id": "briarwood-acr-quick-build", "objective": "D1.1.2", "scenario": "A Briarwood Logistics developer edits a Dockerfile on a laptop with no local container engine installed and wants to run a quick one-off cloud image build with live logs streamed to the terminal.", "question": "Which Azure CLI command executes that immediate cloud build in Azure Container Registry?", "options": ["az acr build", "kubectl apply -f Dockerfile", "func start --build", "az webapp restart"], "answer": 1, "explanations": ["az acr build uploads your local context to Azure Container Registry and streams logs live, so you build cloud images with no local engine.", "kubectl apply deploys Kubernetes YAML manifests, which means it cannot parse or build a Dockerfile.", "func start executes Azure Functions locally via Core Tools rather than building container images in ACR.", "az webapp restart simply reboots an existing App Service app, so no new image is built or pushed."]}, {"id": "cobalt-pg-psycopg-params", "objective": "D2.2.1", "scenario": "Cobalt Photonics queries Azure Database for PostgreSQL from Python using psycopg. A developer builds SQL filters by string-concatenating user-supplied lot names directly into the query string.", "question": "How should Cobalt fix the SQL injection vulnerability and keep query execution clean?", "options": ["Base64-encode the user input before concatenating it into the SQL string", "Pass user values through parameterized query placeholders in psycopg over TLS", "Disable TLS encryption so PostgreSQL parses strings faster", "Move the query into a Kubernetes ConfigMap"], "answer": 2, "explanations": ["Base64 encoding alters the lot name so lookups miss, and string concatenation still fails to separate SQL syntax from input.", "Parameterized placeholders in psycopg keep user values separate from SQL syntax over TLS, which means SQL injection is blocked cleanly.", "Disabling TLS strips transport encryption and does nothing to stop SQL injection.", "ConfigMaps store static cluster configuration, so they cannot sanitize dynamic runtime user queries."]}, {"id": "ironbark-webpubsub-negotiate", "objective": "D3.2.1", "scenario": "Ironbark Forestry streams live wildfire alerts to browser maps via Azure Web PubSub. Security forbids placing the Web PubSub access key inside client-side browser code.", "question": "How should browser clients obtain a secure WebSocket connection address?", "options": ["Store the Web PubSub connection string inside a public browser script", "Have browsers connect directly to an Azure Service Bus queue over HTTP", "Grant anonymous users Key Vault Secrets Officer permissions", "Expose an authenticated Azure Function negotiate endpoint returning a short-lived client access link"], "answer": 4, "explanations": ["Placing a connection string in frontend code exposes full hub keys, so anyone inspecting the browser can abuse the service.", "Service Bus queues decouple backend workers and never manage persistent browser WebSocket streams.", "Granting anonymous users Key Vault Secrets Officer gives public visitors administrative secret write access, which breaks security.", "An authenticated negotiate endpoint issues a short-lived, scoped client access link, so browsers connect securely while keys stay on the backend."]}, {"id": "larkspur-pg-storage-throughput", "objective": "D2.2.4", "scenario": "Larkspur Diagnostics bulk-loads five million genomic embeddings into Azure Database for PostgreSQL and builds a large HNSW index. Index creation stalls on maxed-out disk writes while processor usage stays under forty percent.", "question": "Which resource configuration unblocks the slow bulk load and HNSW index build?", "options": ["Scale provisioned storage throughput and increase maintenance work memory for the index build", "Switch the Cosmos DB account from Session to Eventual consistency", "Lower shared buffers so PostgreSQL writes to disk more frequently", "Replace PostgreSQL with Redis Pub/Sub broadcast channels"], "answer": 1, "explanations": ["Raising provisioned storage throughput clears the disk-write ceiling, and larger maintenance work memory lets PostgreSQL build the HNSW graph cleanly.", "Cosmos DB consistency settings apply only to Cosmos DB, so they have zero effect on PostgreSQL Flexible Server.", "Lowering shared buffers forces even heavier disk paging, which makes index builds even slower.", "Redis Pub/Sub broadcasts ephemeral messages without persisting or indexing five million relational rows."]}, {"id": "redstone-aca-liveness-deadlock", "objective": "D1.2.4", "scenario": "Redstone Transit's routing worker on Azure Container Apps occasionally deadlocks inside a native library. The container process never exits, so requests keep timing out until an engineer restarts it manually.", "question": "Which health probe automatically detects and restarts a deadlocked container?", "options": ["A startup probe running only once at container boot", "A liveness probe checking an HTTP health endpoint so Container Apps restarts unresponsive replicas", "A readiness probe alone, which terminates and recreates containers on failure", "An image lock enabled inside Azure Container Registry"], "answer": 2, "explanations": ["A startup probe stops once initial boot succeeds, so it never detects a deadlock hours later.", "A liveness probe tests container health periodically, which means Container Apps restarts a deadlocked replica automatically after consecutive failures.", "A readiness probe only removes the replica from incoming traffic, so the frozen process never restarts on its own.", "ACR image locks protect registry tags against overwrite and never monitor running container health."]}, {"id": "silverleaf-cosmos-flat-index", "objective": "D2.1.3", "scenario": "Silverleaf Insurance maintains a small reference container of 700 statutory clause embeddings in Azure Cosmos DB for NoSQL and requires exact 100-percent nearest-neighbor recall on every query.", "question": "Which Cosmos DB vector index type fits exact search on a small embedding collection?", "options": ["A DiskANN approximate graph index built for multi-million vector collections", "A composite index on the document identifier", "The flat vector index designed for exact vector similarity search on small sets", "A wildcard range index with vector search disabled"], "answer": 3, "explanations": ["DiskANN trades slight approximation for speed across millions of vectors, so a 700-item set needing exact recall fits flat better.", "Composite indexes sort scalar fields, which means they cannot evaluate VectorDistance similarity queries.", "The flat vector index computes exact distances across small collections in Cosmos DB, so every query returns 100-percent recall.", "Range indexes cannot compute cosine distance, and disabling vector search blocks VectorDistance queries completely."]}, {"id": "crestview-func-slot-sticky", "objective": "D3.2.2", "scenario": "Crestview Avionics validates new Python Azure Functions builds in a staging deployment slot before swapping to production. After a swap, production briefly connected to the staging Cosmos DB endpoint.", "question": "How should Crestview keep environment-specific endpoints pinned to each deployment slot?", "options": ["Hardcode the production Cosmos DB address inside function_app.py", "Delete the staging slot before deploying each release", "Move the staging endpoint into a Kubernetes ConfigMap", "Mark the Cosmos DB endpoint application setting as a deployment slot setting"], "answer": 4, "explanations": ["Hardcoding endpoints inside function_app.py blocks staging tests against staging data and forces code edits per environment.", "Deleting the staging slot eliminates pre-production validation, so bad releases would hit production directly.", "Kubernetes ConfigMaps belong to AKS clusters rather than Azure Functions deployment slots.", "Marking the endpoint as a deployment slot setting pins it to its slot, which means staging settings never leak into production during swaps."]}, {"id": "thornhill-redis-distance-threshold", "objective": "D2.3.2", "scenario": "Thornhill Retail's semantic cache in Azure Managed Redis uses a RediSearch vector index, yet loosely related shopper questions keep receiving wrong cached answers meant for different product categories.", "question": "Which tuning adjustment eliminates false semantic cache hits cleanly?", "options": ["Extend the cache time to live from ten minutes to twenty-four hours", "Tighten the cosine distance threshold and combine the vector query with a category metadata filter", "Switch from RediSearch vector queries to Redis Pub/Sub broadcasts", "Disable Entra ID authentication on the Redis database"], "answer": 2, "explanations": ["Extending the time to live keeps wrong cached answers in memory longer without fixing loose vector matches.", "Tightening the cosine distance threshold requires near-identical prompt meaning, and a category metadata filter blocks cross-category collisions.", "Redis Pub/Sub broadcasts ephemeral messages, so it cannot evaluate semantic vector similarity.", "Disabling Entra ID weakens security and has zero effect on RediSearch similarity thresholds."]}, {"id": "briarwood-kql-timechart-alert", "objective": "D4.2.2", "scenario": "Briarwood Logistics wrote a Log Analytics KQL query summarizing service failures in five-minute bins. Operations wants a live line graph inside an Azure Workbook plus automated paging when any bucket passes twenty failures.", "question": "Which KQL visualization operator and Azure Monitor feature complete this setup?", "options": ["Append render timechart in the Azure Workbook and create a scheduled query alert linked to an Action Group", "Append sort by resultCode and mount a Kubernetes Secret", "Replace KQL with a Cosmos DB composite index and enable soft delete", "Lower OpenTelemetry sampling to zero percent and email stdout logs"], "answer": 1, "explanations": ["Appending render timechart plots the five-minute failure bins live in the Workbook, and a scheduled query alert pages engineers through an Action Group.", "Sorting by resultCode outputs a plain table rather than a line chart, and Kubernetes Secrets provide no alerting.", "Cosmos DB indexes and Key Vault soft delete manage data and vault recovery rather than Azure Monitor charts or alerts.", "Zero-percent sampling drops every trace, which leaves operations completely blind during an outage."]}, {"id": "cobalt-pg-relational-rag-choice", "objective": "D2.2.5", "scenario": "Cobalt Photonics must run strict multi-table SQL joins across wafers, tools, and compliance_rules alongside metadata-filtered RAG similarity search inside a single transactional query.", "question": "Which Azure data service fits both strict relational joins and filtered vector RAG natively?", "options": ["Azure Managed Redis using cache-aside string keys", "Azure Event Grid custom topics with CloudEvents", "Azure Database for PostgreSQL with the pgvector extension", "Azure Service Bus topics with SQL subscription filters"], "answer": 3, "explanations": ["Azure Managed Redis excels at sub-five-millisecond caching and vector search, yet it lacks multi-table relational SQL joins.", "Azure Event Grid routes reactive event notifications, so it neither stores relational tables nor runs RAG queries.", "Azure Database for PostgreSQL combines transactional multi-table SQL joins with native pgvector search and strict SQL metadata filters in one query.", "Service Bus topics filter queued messages between microservices rather than storing relational tables or embeddings."]}]}</script>
+<script>
+(() => {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("exam-data").textContent);
+  const LETTERS = ["A", "B", "C", "D"];
+  const app = document.getElementById("app");
+  const themeBtn = document.getElementById("themeBtn");
+
+  const state = {
+    view: "home",        // home | run | result
+    mode: "exam",        // exam (100 min) | study (60s per question + instant review)
+    index: 0,
+    answers: {},       // qIndex -> 1..4
+    revealed: {},      // qIndex -> true (study mode)
+    flagged: {},       // qIndex -> true
+    filter: "all",       // result review filter: all | missed | flagged
+    remainingSec: 6000,
+    qRemainingSec: 60,
+    timerId: null,
+    paused: false
+  };
+
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.getAttribute("data-theme") !== "light";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    themeBtn.textContent = dark ? "Dark theme" : "Light theme";
+  });
+
+  function clearTimer() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function fmtClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function domainOf(obj) {
+    return String(obj || "D1").split(".")[0];
+  }
+
+  function startTimer() {
+    clearTimer();
+    state.timerId = setInterval(() => {
+      if (state.paused || state.view !== "run") return;
+      if (state.mode === "exam") {
+        state.remainingSec = Math.max(0, state.remainingSec - 1);
+        updateClockDom();
+        if (state.remainingSec === 0) {
+          finishExam();
+        }
+      } else {
+        if (!state.revealed[state.index] && state.qRemainingSec > 0) {
+          state.qRemainingSec = Math.max(0, state.qRemainingSec - 1);
+          updateClockDom();
+          if (state.qRemainingSec === 0) {
+            state.revealed[state.index] = true;
+            render();
+          }
+        }
+      }
+    }, 1000);
+  }
+
+  function updateClockDom() {
+    const clockEl = document.getElementById("clockBox");
+    const digitsEl = document.getElementById("clockDigits");
+    const barEl = document.getElementById("clockBar");
+    if (!clockEl || !digitsEl || !barEl) return;
+    if (state.mode === "exam") {
+      digitsEl.textContent = fmtClock(state.remainingSec);
+      const pct = (state.remainingSec / (DATA.exam_minutes * 60)) * 100;
+      barEl.firstElementChild.style.width = pct.toFixed(2) + "%";
+      const low = state.remainingSec <= 600;
+      clockEl.classList.toggle("low", low);
+      barEl.classList.toggle("low", low);
+    } else {
+      digitsEl.textContent = fmtClock(state.qRemainingSec);
+      const pct = (state.qRemainingSec / DATA.seconds_per_question) * 100;
+      barEl.firstElementChild.style.width = pct.toFixed(2) + "%";
+      const low = state.qRemainingSec <= 10;
+      clockEl.classList.toggle("low", low);
+      barEl.classList.toggle("low", low);
+    }
+  }
+
+  function startSession(mode) {
+    state.mode = mode;
+    state.view = "run";
+    state.index = 0;
+    state.answers = {};
+    state.revealed = {};
+    state.flagged = {};
+    state.filter = "all";
+    state.paused = false;
+    state.remainingSec = DATA.exam_minutes * 60;
+    state.qRemainingSec = DATA.seconds_per_question;
+    startTimer();
+    render();
+  }
+
+  function finishExam() {
+    clearTimer();
+    state.view = "result";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= DATA.questions.length) return;
+    state.index = i;
+    if (state.mode === "study") {
+      state.qRemainingSec = state.revealed[i] ? 0 : DATA.seconds_per_question;
+    }
+    render();
+  }
+
+  function renderHome() {
+    clearTimer();
+    const counts = { D1: 0, D2: 0, D3: 0, D4: 0 };
+    DATA.questions.forEach(q => {
+      const d = domainOf(q.objective);
+      counts[d] = (counts[d] || 0) + 1;
+    });
+    const domainRows = Object.keys(DATA.domains).map(d => {
+      const c = counts[d] || 0;
+      const pct = Math.round((c / DATA.questions.length) * 100);
+      return `<tr><td>${esc(DATA.domains[d])}</td><td class="mono">${c}</td><td class="mono">${pct}%</td></tr>`;
+    }).join("");
+
+    app.innerHTML = `
+      <div class="kicker">${esc(DATA.exam)}</div>
+      <h1>${esc(DATA.title)} — Interactive Simulator</h1>
+      <p class="muted">Offline practice environment covering all 27 official Exam AI-200 objectives across containers, AI data services, messaging and serverless integration, and security and observability.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="num">${DATA.questions.length}</div><div class="lbl">Weighted scenarios</div></div>
+        <div class="stat-box"><div class="num">27 / 27</div><div class="lbl">Official objectives</div></div>
+        <div class="stat-box"><div class="num">${DATA.exam_minutes}m</div><div class="lbl">Full exam clock</div></div>
+        <div class="stat-box"><div class="num">700</div><div class="lbl">Target passing score (70%)</div></div>
+      </div>
+
+      <h2>Choose practice mode</h2>
+      <div class="modes">
+        <button type="button" class="mode-card ${state.mode === "exam" ? "active" : ""}" data-mode="exam">
+          <h3>Full Timed Exam (100 minutes)</h3>
+          <p>Simulates real Associate exam pressure. Move freely, flag questions for review, and see your score plus full option-by-option explanations when you submit.</p>
+        </button>
+        <button type="button" class="mode-card ${state.mode === "study" ? "active" : ""}" data-mode="study">
+          <h3>Per-Question Study (60 seconds each)</h3>
+          <p>Mirrors the timed drill format. A 60-second countdown runs on each question, with instant answer verification and every option explained immediately.</p>
+        </button>
+      </div>
+
+      <div class="row" style="margin: 18px 0 24px;">
+        <button type="button" id="startBtn" class="btn primary">Start ${state.mode === "exam" ? "100-Minute Exam" : "60-Second Study Drill"}</button>
+      </div>
+
+      <h2>Domain Blueprint</h2>
+      <table>
+        <thead><tr><th>Official Domain</th><th>Questions</th><th>Weight</th></tr></thead>
+        <tbody>${domainRows}</tbody>
+      </table>
+      <p class="small muted">Keyboard shortcuts while running: <span class="kbd">A</span>–<span class="kbd">D</span> select option, <span class="kbd">&larr;</span>/<span class="kbd">&rarr;</span> navigate, <span class="kbd">F</span> flag question.</p>
+    `;
+
+    app.querySelectorAll(".mode-card").forEach(el => {
+      el.addEventListener("click", () => {
+        state.mode = el.getAttribute("data-mode");
+        renderHome();
+      });
+    });
+    document.getElementById("startBtn").addEventListener("click", () => startSession(state.mode));
+  }
+
+  function renderRun() {
+    const q = DATA.questions[state.index];
+    const picked = state.answers[state.index] || 0;
+    const isStudy = state.mode === "study";
+    const showWhy = isStudy && Boolean(state.revealed[state.index]);
+    const answeredCount = Object.keys(state.answers).length;
+    const clockSec = isStudy ? state.qRemainingSec : state.remainingSec;
+    const clockMax = isStudy ? DATA.seconds_per_question : DATA.exam_minutes * 60;
+    const low = isStudy ? clockSec <= 10 : clockSec <= 600;
+    const pct = (clockSec / clockMax) * 100;
+
+    let verdictHtml = "";
+    if (showWhy) {
+      const ok = picked === q.answer;
+      const ansLet = LETTERS[q.answer - 1];
+      if (!picked) {
+        verdictHtml = `<div class="verdict info">Time elapsed — the correct answer is Option ${ansLet}. Objective: <span class="mono">${esc(q.objective)}</span> (${esc(DATA.objectives[q.objective] || "")})</div>`;
+      } else if (ok) {
+        verdictHtml = `<div class="verdict good">Correct — Option ${ansLet}. Objective: <span class="mono">${esc(q.objective)}</span> (${esc(DATA.objectives[q.objective] || "")})</div>`;
+      } else {
+        verdictHtml = `<div class="verdict bad">You selected Option ${LETTERS[picked - 1]}. The correct answer is Option ${ansLet}. Objective: <span class="mono">${esc(q.objective)}</span> (${esc(DATA.objectives[q.objective] || "")})</div>`;
+      }
+    }
+
+    const optsHtml = q.options.map((text, idx) => {
+      const num = idx + 1;
+      const cls = ["opt"];
+      if (!showWhy && picked === num) cls.push("selected");
+      if (showWhy) {
+        if (num === q.answer) cls.push("right");
+        else if (picked === num) cls.push("wrong");
+      }
+      let whyBlock = "";
+      if (showWhy) {
+        const tagText = num === q.answer ? "Correct" : (picked === num ? "Your pick — Incorrect" : "Incorrect");
+        const tagCls = num === q.answer || picked === num ? "tag" : "tag neutral";
+        whyBlock = `<div class="why"><span class="${tagCls}">${tagText}</span><div>${esc(q.explanations[idx])}</div></div>`;
+      }
+      return `
+        <button type="button" class="${cls.join(" ")}" data-opt="${num}" ${showWhy ? "disabled" : ""}>
+          <span class="letter">${LETTERS[idx]}</span>
+          <span>${esc(text)}</span>
+          ${whyBlock}
+        </button>
+      `;
+    }).join("");
+
+    const navHtml = DATA.questions.map((item, idx) => {
+      const cls = ["navq"];
+      if (idx === state.index) cls.push("here");
+      if (state.flagged[idx]) cls.push("flag");
+      if (isStudy && state.revealed[idx]) {
+        cls.push(state.answers[idx] === item.answer ? "rev-good" : "rev-bad");
+      } else if (state.answers[idx]) {
+        cls.push("done");
+      }
+      return `<button type="button" class="${cls.join(" ")}" data-nav="${idx}" title="Question ${idx + 1}">${idx + 1}</button>`;
+    }).join("");
+
+    app.innerHTML = `
+      <div class="row spread">
+        <div>
+          <div class="kicker">Question ${state.index + 1} of ${DATA.questions.length}</div>
+          <div class="small muted">${isStudy ? "Study Mode (60s / question)" : "Timed Exam Mode (100 min)"} &middot; Answered ${answeredCount}/${DATA.questions.length}</div>
+        </div>
+        <div class="row">
+          <div id="clockBox" class="clock ${low ? "low" : ""}">
+            <span class="small muted">${isStudy ? "TURN" : "EXAM"}</span>
+            <span id="clockDigits" class="digits">${fmtClock(clockSec)}</span>
+          </div>
+          <button type="button" id="pauseBtn" class="btn small">${state.paused ? "Resume" : "Pause"}</button>
+        </div>
+      </div>
+
+      <div id="clockBar" class="bar ${low ? "low" : ""}"><i style="width:${pct.toFixed(2)}%"></i></div>
+
+      ${verdictHtml}
+
+      <div class="scenario">${esc(q.scenario)}</div>
+      <div class="question">${esc(q.question)}</div>
+      <div class="opts">${optsHtml}</div>
+
+      <div class="row spread">
+        <div class="row">
+          <button type="button" id="prevBtn" class="btn" ${state.index === 0 ? "disabled" : ""}>&larr; Previous</button>
+          <button type="button" id="flagBtn" class="btn ${state.flagged[state.index] ? "flag-on" : ""}">${state.flagged[state.index] ? "Flagged" : "Flag for review"}</button>
+          ${isStudy && !showWhy ? `<button type="button" id="revealBtn" class="btn">Reveal Answer</button>` : ""}
+        </div>
+        <div class="row">
+          ${state.index < DATA.questions.length - 1
+            ? `<button type="button" id="nextBtn" class="btn primary">Next &rarr;</button>`
+            : `<button type="button" id="finishBtn" class="btn primary">Finish &amp; Score Exam</button>`
+          }
+          ${state.index < DATA.questions.length - 1
+            ? `<button type="button" id="submitEarlyBtn" class="btn">Submit Exam</button>`
+            : ""
+          }
+        </div>
+      </div>
+
+      <div class="nav-wrap">
+        <div class="row spread small muted">
+          <span>Question Navigator</span>
+          <span>Green = answered &middot; Amber dot = flagged</span>
+        </div>
+        <div class="nav">${navHtml}</div>
+      </div>
+    `;
+
+    app.querySelectorAll(".opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (showWhy) return;
+        const choice = Number(btn.getAttribute("data-opt"));
+        state.answers[state.index] = choice;
+        if (isStudy) {
+          state.revealed[state.index] = true;
+        }
+        renderRun();
+      });
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      state.paused = !state.paused;
+      renderRun();
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => goTo(state.index - 1));
+    document.getElementById("flagBtn").addEventListener("click", () => {
+      state.flagged[state.index] = !state.flagged[state.index];
+      renderRun();
+    });
+    const revealBtn = document.getElementById("revealBtn");
+    if (revealBtn) {
+      revealBtn.addEventListener("click", () => {
+        state.revealed[state.index] = true;
+        renderRun();
+      });
+    }
+    const nextBtn = document.getElementById("nextBtn");
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(state.index + 1));
+    const finishBtn = document.getElementById("finishBtn");
+    if (finishBtn) finishBtn.addEventListener("click", finishExam);
+    const submitEarlyBtn = document.getElementById("submitEarlyBtn");
+    if (submitEarlyBtn) submitEarlyBtn.addEventListener("click", finishExam);
+
+    app.querySelectorAll(".navq").forEach(btn => {
+      btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-nav"))));
+    });
+  }
+
+  function renderResult() {
+    let correct = 0;
+    const domStats = {};
+    Object.keys(DATA.domains).forEach(d => { domStats[d] = { right: 0, total: 0 }; });
+
+    DATA.questions.forEach((q, idx) => {
+      const d = domainOf(q.objective);
+      domStats[d].total += 1;
+      if (state.answers[idx] === q.answer) {
+        correct += 1;
+        domStats[d].right += 1;
+      }
+    });
+
+    const pct = Math.round((correct / DATA.questions.length) * 100);
+    const scaled = Math.round((correct / DATA.questions.length) * 1000);
+    const passed = scaled >= 700;
+
+    const domRows = Object.keys(DATA.domains).map(d => {
+      const s = domStats[d];
+      const dpct = s.total ? Math.round((s.right / s.total) * 100) : 0;
+      return `
+        <tr>
+          <td>${esc(DATA.domains[d])}</td>
+          <td class="mono">${s.right} / ${s.total}</td>
+          <td class="mono">${dpct}%</td>
+          <td><div class="meter"><span style="width:${dpct}%"></span></div></td>
+        </tr>
+      `;
+    }).join("");
+
+    const filtered = DATA.questions.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
+      if (state.filter === "missed") return state.answers[idx] !== q.answer;
+      if (state.filter === "flagged") return Boolean(state.flagged[idx]);
+      return true;
+    });
+
+    const reviewHtml = filtered.length === 0
+      ? `<p class="muted">No questions match this filter.</p>`
+      : filtered.map(({ q, idx }) => {
+          const picked = state.answers[idx] || 0;
+          const ok = picked === q.answer;
+          const status = ok
+            ? `<span class="pill" style="color:var(--good);border-color:var(--good)">Correct (Option ${LETTERS[q.answer - 1]})</span>`
+            : `<span class="pill" style="color:var(--bad);border-color:var(--bad)">${picked ? "Picked " + LETTERS[picked - 1] : "Unanswered"} &middot; Answer: Option ${LETTERS[q.answer - 1]}</span>`;
+
+          const exps = q.options.map((opt, oi) => {
+            const isAns = (oi + 1) === q.answer;
+            const isPick = (oi + 1) === picked;
+            const cls = isAns ? "right" : (isPick ? "wrong" : "");
+            const tag = isAns ? "Correct" : (isPick ? "Your pick — Incorrect" : "Incorrect");
+            return `
+              <div class="opt ${cls}" style="margin-bottom:8px;">
+                <span class="letter">${LETTERS[oi]}</span>
+                <div>
+                  <div><strong>${esc(opt)}</strong></div>
+                  <div class="why"><span class="tag ${cls ? "" : "neutral"}">${tag}</span><div>${esc(q.explanations[oi])}</div></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <article class="review-card">
+              <div class="row spread" style="margin-bottom:8px;">
+                <span class="kicker">Question ${idx + 1} &middot; ${esc(q.objective)}</span>
+                ${status}
+              </div>
+              <p class="small muted">${esc(DATA.objectives[q.objective] || "")}</p>
+              <p>${esc(q.scenario)}</p>
+              <p><strong>${esc(q.question)}</strong></p>
+              ${exps}
+            </article>
+          `;
+        }).join("");
+
+    app.innerHTML = `
+      <div class="kicker">Exam Summary</div>
+      <h1>${esc(DATA.title)} Results</h1>
+
+      <div class="score-hero">
+        <div class="big ${passed ? "pass" : "fail"}">${scaled} / 1000</div>
+        <div>
+          <div><strong>${correct} of ${DATA.questions.length} correct (${pct}%)</strong> — ${passed ? "Passing threshold reached (700+)" : "Below 700 passing threshold — review missed objectives below"}</div>
+          <div class="small muted">Passing score on official Exam AI-200 is 700.</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:18px;">
+        <button type="button" id="retakeExamBtn" class="btn primary">Retake Timed Exam</button>
+        <button type="button" id="retakeStudyBtn" class="btn">Switch to 60s Study Mode</button>
+        <button type="button" id="homeBtn" class="btn">Back to Start</button>
+      </div>
+
+      <h2>Domain Breakdown</h2>
+      <table>
+        <thead><tr><th>Domain</th><th>Score</th><th>Percent</th><th>Bar</th></tr></thead>
+        <tbody>${domRows}</tbody>
+      </table>
+
+      <div class="row spread" style="margin-top:26px; margin-bottom:12px;">
+        <h2 style="margin:0;">Full Question Review (${filtered.length})</h2>
+        <div class="row">
+          <button type="button" class="btn small ${state.filter === "all" ? "primary" : ""}" data-filter="all">All (${DATA.questions.length})</button>
+          <button type="button" class="btn small ${state.filter === "missed" ? "primary" : ""}" data-filter="missed">Missed (${DATA.questions.length - correct})</button>
+          <button type="button" class="btn small ${state.filter === "flagged" ? "primary" : ""}" data-filter="flagged">Flagged (${Object.values(state.flagged).filter(Boolean).length})</button>
+        </div>
+      </div>
+      ${reviewHtml}
+    `;
+
+    document.getElementById("retakeExamBtn").addEventListener("click", () => startSession("exam"));
+    document.getElementById("retakeStudyBtn").addEventListener("click", () => startSession("study"));
+    document.getElementById("homeBtn").addEventListener("click", () => { state.view = "home"; render(); });
+    app.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.getAttribute("data-filter");
+        renderResult();
+      });
+    });
+  }
+
+  function render() {
+    if (state.view === "home") renderHome();
+    else if (state.view === "run") renderRun();
+    else renderResult();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (state.view !== "run") return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    const k = e.key.toLowerCase();
+    const map = { a: 1, b: 2, c: 3, d: 4, "1": 1, "2": 2, "3": 3, "4": 4 };
+    if (map[k] && !(state.mode === "study" && state.revealed[state.index])) {
+      state.answers[state.index] = map[k];
+      if (state.mode === "study") state.revealed[state.index] = true;
+      renderRun();
+    } else if (e.key === "ArrowRight") {
+      goTo(state.index + 1);
+    } else if (e.key === "ArrowLeft") {
+      goTo(state.index - 1);
+    } else if (k === "f") {
+      state.flagged[state.index] = !state.flagged[state.index];
+      renderRun();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
