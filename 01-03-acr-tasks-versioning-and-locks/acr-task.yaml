@@ -1,0 +1,18 @@
+version: v1.1.0
+steps:
+  - id: build
+    build: -t $Registry/triage-api:{{.Values.tag}} .
+
+  - id: smoke-test
+    when: ["build"]
+    cmd: >-
+      $Registry/triage-api:{{.Values.tag}}
+      python -c "from app import health;
+      r = health();
+      assert r['status'] == 'ok';
+      print('SMOKE PASS:', r['service'], r['version'])"
+
+  - id: push
+    when: ["smoke-test"]
+    push:
+      - $Registry/triage-api:{{.Values.tag}}
