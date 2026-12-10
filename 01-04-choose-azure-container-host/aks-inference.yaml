@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coppergate-gpu-inference
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: gpu-inference }
+  template:
+    metadata:
+      labels: { app: gpu-inference }
+    spec:
+      nodeSelector:
+        accelerator: nvidia-gpu
+      containers:
+        - name: inference
+          image: acrcoppergate26.azurecr.io/triage-api:v1.0
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models
