@@ -1,0 +1,10 @@
+# Lesson 03-05: Module 3 Review and Container Apps Drill
+
+This folder holds your Module 3 quick-reference sheet and hands-on solo task for **Exam AI-200 Domain 1.2 (Serverless Containers with Azure Container Apps)**.
+
+## Included Files
+- `module-3-summary-sheet.md` — Complete Coppergate Freight Platform v3 architecture diagram, CLI reference (pre-authorized `AcrPull` identity, multiple-revision `80/20` canary splits, `--yaml` probe configuration, `--type system` vs `--type console` logs, KEDA HTTP concurrency scale-to-zero, and `PythonLTS` dynamic session pools), probe/log triage table, and Exam AI-200 Domain 1.2 decision rules.
+- `module-3-solo-task.md` — Full verification checklist, expected end-screen indicators, self-check reasoning answers, and Bash/PowerShell teardown commands.
+
+## Module 3 Solo Task
+Using your existing `rg-coppergate` resource group and private Azure Container Registry (`$ACR_NAME` / `acrcoppergate26`), deploy Coppergate Freight's `ca-triage-api` onto `cae-coppergate` in `eastus2` in `multiple` revision mode with two active revisions (starting from `triage-api:v1.2-slow` protected by separate `Startup` and `Readiness` probes on `/readyz` and a `Liveness` probe on `/healthz`, then adding a second revision configured with a KEDA HTTP concurrency scale rule of `concurrentRequests: 5`, `min-replicas 0`, and `max-replicas 6` receiving `100%` traffic after deactivating any older `min-replicas 1` revision), execute Coppergate's tariff duty calculation snippet against uploaded `sample-tariffs.csv` inside a `PythonLTS` dynamic session pool (`sp-coppergate-py` with `EgressDisabled` and `Azure ContainerApps Session Executor` RBAC), and tear down all four Module 3 resources right after verifying while keeping `rg-coppergate` and `acrcoppergate26` intact; you are done when your terminal shows `health: Healthy` and `weight: 100` on your KEDA revision beside `minReplicas: 0` and `concurrentRequests: '5'`, plus `host_env: NOT_FOUND`, `egress: BLOCKED`, `duty_usd: 2604.00`, and `deleted: 204` from your dynamic session run.
