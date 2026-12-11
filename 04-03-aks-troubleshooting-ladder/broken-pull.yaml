@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triage-pull
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: triage-pull }
+  template:
+    metadata:
+      labels: { app: triage-pull, tier: diag }
+    spec:
+      containers:
+      - name: triage-api
+        image: acrcoppergate26.azurecr.io/triage-api:v9.9-missing
+        ports: [{ containerPort: 8000 }]
+        env: [{ name: APP_VERSION, value: "v4.2-pull" }]
+        resources:
+          requests: { cpu: 100m, memory: 128Mi }
+          limits: { cpu: 250m, memory: 256Mi }
