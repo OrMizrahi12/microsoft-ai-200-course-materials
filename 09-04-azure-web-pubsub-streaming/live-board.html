@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Coppergate</title><link rel="stylesheet" href="/board.css">
+</head><body><header><h1>Coppergate · Live Clearance Board</h1>
+<div class="bar"><span id="pill" class="pill">CONNECTING</span>
+<button id="toggle">Simulate Disconnect</button></div></header>
+<section class="meta"><div>Manifest: <b>CG-4821</b> · $42,000 Vaccine</div>
+<div>port-RTM: <b id="rtm">0</b> · Recovered: <b id="rec">0</b>
+ · Other: <b id="oth">0</b></div></section>
+<ul id="feed"></ul><script src="/board-ui.js"></script><script>
+let ws, online = false;
+async function connect() {
+  const { url } = await api("/negotiate?group=port-RTM", "POST");
+  ws = new WebSocket(url, "json.webpubsub.azure.v1");
+  ws.onopen = async () => { online = true; setPill("CONNECTED · port-RTM", 1);
+    renderAll(await api("/api/state/port-RTM"), true); };
+  ws.onmessage = (e) => { const m = JSON.parse(e.data);
+    if (m.type === "message") renderEvent(m.data, false, m.group); };
+  ws.onclose = () => { online = false; setPill("DISCONNECTED · offline", 0); };
+}
+toggle.onclick = () => online ? ws.close() : connect(); connect();
+</script></body></html>
