@@ -1,0 +1,5 @@
+manifest_id,tariff_code,hs_code,port,cargo_usd,surcharge_rate
+CG-4821,T-302,3002.41,Rotterdam,42000.00,0.062
+CG-4822,T-118,0304.81,Rotterdam,18500.00,0.045
+CG-4823,T-302,3002.41,Antwerp,31000.00,0.062
+CG-4824,T-205,0406.90,Hamburg,14200.00,0.038
