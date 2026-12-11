@@ -1,0 +1,109 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "## Coppergate Freight — AI Operations Workbook\nInteractive KQL view over `appi-coppergate26`: average vs tail latency, slow `pgvector.tariff` operations, and HTTP 500 dependency failures."
+      },
+      "name": "wb-header"
+    },
+    {
+      "type": 9,
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "parameters": [
+          {
+            "id": "param-time-range",
+            "version": "KqlParameterItem/1.0",
+            "name": "TimeRange",
+            "label": "Time range",
+            "type": 4,
+            "isRequired": true,
+            "value": {
+              "durationMs": 14400000
+            },
+            "typeSettings": {
+              "selectableValues": [
+                {
+                  "durationMs": 3600000
+                },
+                {
+                  "durationMs": 14400000
+                },
+                {
+                  "durationMs": 86400000
+                },
+                {
+                  "durationMs": 604800000
+                }
+              ],
+              "allowCustom": true
+            }
+          },
+          {
+            "id": "param-slow-ms",
+            "version": "KqlParameterItem/1.0",
+            "name": "SlowMs",
+            "label": "Slow threshold (ms)",
+            "type": 2,
+            "isRequired": true,
+            "value": "1000",
+            "jsonData": "[\n  {\"value\": \"500\", \"label\": \"500 ms\"},\n  {\"value\": \"1000\", \"label\": \"1000 ms (warn)\"},\n  {\"value\": \"2000\", \"label\": \"2000 ms (SLA)\"}\n]",
+            "typeSettings": {
+              "additionalResourceOptions": []
+            }
+          }
+        ],
+        "style": "pills",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components"
+      },
+      "name": "wb-parameters"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "requests\n| where tostring(customDimensions.wave) == \"kql\"\n| summarize avg_ms=round(avg(duration),0), p50_ms=round(percentile(duration,50),0), p95_ms=round(percentile(duration,95),0), p99_ms=round(percentile(duration,99),0)\n| project metrics=pack_array(pack(\"m\",\"avg\",\"ms\",avg_ms), pack(\"m\",\"p50\",\"ms\",p50_ms), pack(\"m\",\"p95\",\"ms\",p95_ms), pack(\"m\",\"p99\",\"ms\",p99_ms))\n| mv-expand metrics\n| project Metric=tostring(metrics.m), LatencyMs=toreal(metrics.ms)",
+        "size": 1,
+        "title": "Average vs Tail Latency (ms)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "barchart"
+      },
+      "name": "chart-percentiles"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "requests\n| where tostring(customDimensions.wave) == \"kql\"\n| where duration > {SlowMs} or success == false\n| extend Manifest=tostring(customDimensions[\"manifest.id\"]), ReqMs=round(duration,0)\n| join kind=inner (dependencies | project operation_Id, Dependency=name, DepMs=round(duration,0), DepOk=success) on operation_Id\n| project Op=substring(operation_Id,0,8), Manifest, ReqMs, Dependency, DepMs, DepOk\n| top 10 by ReqMs desc",
+        "size": 1,
+        "title": "Slow & Failed Operations (above {SlowMs} ms)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "name": "grid-slow-ops"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "dependencies\n| where name in (\"pgvector.tariff\", \"tariff.partner\", \"redis.cache\")\n| summarize Calls=sum(itemCount), AvgMs=round(avg(duration),0), P95Ms=round(percentile(duration,95),0), Failed=countif(success == false) by Dependency=name\n| order by P95Ms desc",
+        "size": 1,
+        "title": "Dependency Latency & Failure Breakdown",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "name": "grid-dependencies"
+    }
+  ],
+  "isLocked": false,
+  "fallbackResourceIds": []
+}
