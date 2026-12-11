@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "ServiceBus__fullyQualifiedNamespace": "sb-coppergate26.servicebus.windows.net",
+    "Cosmos__accountEndpoint": "https://cosmos-coppergate26.documents.azure.com:443/"
+  }
+}
