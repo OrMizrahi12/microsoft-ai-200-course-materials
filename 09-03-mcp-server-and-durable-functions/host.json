@@ -1,0 +1,20 @@
+{
+  "version": "2.0",
+  "logging": {
+    "logLevel": {
+      "default": "Error",
+      "Function.lookup_tariff.User": "Information",
+      "Function.clearance_orchestrator.User": "Information",
+      "Function.check_tariff.User": "Information",
+      "Function.check_coldchain.User": "Information"
+    }
+  },
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.*, 5.0.0)"
+  },
+  "extensions": {
+    "durableTask": { "hubName": "CoppergateHub" },
+    "mcp": { "serverName": "coppergate-tariffs", "serverVersion": "1.0.0" }
+  }
+}
