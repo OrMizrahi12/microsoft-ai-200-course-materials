@@ -1,0 +1,17 @@
+properties:
+  template:
+    revisionSuffix: v12-fixed
+    scale: {minReplicas: 1, maxReplicas: 3}
+    containers:
+      - name: ca-triage-api
+        image: "${ACR_NAME}.azurecr.io/triage-api:v1.2-slow"
+        resources: {cpu: 0.5, memory: 1Gi}
+        env: [{name: CUSTOMS_RULE_KEY, secretRef: customs-rule-key}]
+        probes:
+          - {type: Startup, initialDelaySeconds: 3,
+             periodSeconds: 5, failureThreshold: 10,
+             httpGet: {path: /readyz, port: 8000, scheme: HTTP}}
+          - {type: Readiness, periodSeconds: 5, failureThreshold: 3,
+             httpGet: {path: /readyz, port: 8000, scheme: HTTP}}
+          - {type: Liveness, periodSeconds: 10, failureThreshold: 3,
+             httpGet: {path: /healthz, port: 8000, scheme: HTTP}}
