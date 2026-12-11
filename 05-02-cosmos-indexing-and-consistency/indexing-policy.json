@@ -1,0 +1,18 @@
+{
+  "indexingMode": "consistent",
+  "automatic": true,
+  "includedPaths": [
+    { "path": "/*" }
+  ],
+  "excludedPaths": [
+    { "path": "/rawNotes/?" },
+    { "path": "/sensorLog/*" },
+    { "path": "/\"_etag\"/?" }
+  ],
+  "compositeIndexes": [
+    [
+      { "path": "/hsCode", "order": "ascending" },
+      { "path": "/valueUsd", "order": "descending" }
+    ]
+  ]
+}
