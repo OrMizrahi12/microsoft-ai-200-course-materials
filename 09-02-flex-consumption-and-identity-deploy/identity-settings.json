@@ -1,0 +1,8 @@
+{
+  "AzureWebJobsStorage__accountName": "stcoppergatefn26",
+  "AzureWebJobsStorage__credential": "managedidentity",
+  "ServiceBus__fullyQualifiedNamespace": "sb-coppergate26.servicebus.windows.net",
+  "ServiceBus__credential": "managedidentity",
+  "Cosmos__accountEndpoint": "https://cosmos-coppergate26.documents.azure.com/",
+  "Cosmos__credential": "managedidentity"
+}
