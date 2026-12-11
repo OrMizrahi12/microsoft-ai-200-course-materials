@@ -1,0 +1,20 @@
+// Q1: percentiles
+requests | where timestamp>ago(2h) and customDimensions.wave=="kql3"
+| summarize n=sum(itemCount), avg=avg(duration),
+  (p50,p95,p99)=percentiles(duration,50,95,99), fail=countif(not(success))
+// Q2: dependencies
+requests | where timestamp>ago(2h) and customDimensions.wave=="kql3"
+| where duration>1000 or not(success)
+| join kind=inner (dependencies | where timestamp>ago(2h)
+  | project operation_Id, dep=name, dms=toint(duration), ok=success)
+  on operation_Id
+| project op=substring(operation_Id,0,8), mid=customDimensions["manifest.id"],
+  req=toint(duration), dep, dms, ok | top 5 by req desc
+// Q3: failures
+requests | where timestamp>ago(2h) and customDimensions.wave=="kql3"
+| where not(success)
+| join kind=inner (exceptions | where timestamp>ago(2h)) on operation_Id
+| join kind=leftouter (traces | where severityLevel>=2
+  | project operation_Id, log=message) on operation_Id
+| project op=substring(operation_Id,0,8), mid=customDimensions["manifest.id"],
+  resultCode, type, outerMessage, log | take 3
